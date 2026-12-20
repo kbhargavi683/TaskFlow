@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar | TaskFlow</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Common styles (sidebar, topbar, footer, promo card) -->
+    <link rel="stylesheet" href="/app/style.css?v=7777">
+    <!-- Calendar-specific styles -->
+    <link rel="stylesheet" href="/app/calendar.css?v=50">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="logo mb-0"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                <button class="btn btn-sm btn-light d-md-none" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <hr>
+            <nav class="sidebar-menu">
+                <a href="/app/index.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="/app/profile.html" class="menu-item"><i class="far fa-user"></i> Account</a>
+                <a href="/app/general.html" class="menu-item"><i class="fas fa-cog"></i> General</a>
+                <a href="/app/calendar.html" class="menu-item active"><i class="far fa-calendar-alt"></i> Calendar</a>
+                <a href="/app/tasks.html" class="menu-item"><i class="fas fa-chart-line"></i> Productivity</a>
+                <a href="/app/teams.html" class="menu-item"><i class="fas fa-users"></i> Teams</a>
+                <a href="/app/reminders.html" class="menu-item"><i class="far fa-bell"></i> Reminders</a>
+                <a href="/app/theme.html" class="menu-item"><i class="fas fa-palette"></i> Theme</a>
+                <hr>
+                <a href="/app/help.html" class="menu-item"><i class="far fa-question-circle"></i> Help & Feedback</a>
+                <a href="/app/about.html" class="menu-item"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+
+            <!-- Sidebar Promo Card -->
+            <div class="sidebar-promo">
+                <div class="promo-icon-wrap">
+                    <span class="promo-sparkle"><i class="fas fa-star"></i></span>
+                    <div class="promo-icon"><i class="fas fa-check"></i></div>
+                </div>
+                <p class="promo-text">Plan better.<br>Get things done.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <header class="top-bar">
+                <button class="btn btn-light d-md-none mr-2" onclick="toggleSidebar()" style="border-radius: 8px;">
+                    <i class="fas fa-bars" style="font-size: 18px; color: #6c5cc7;"></i>
+                </button>
+
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="calSearchInput" placeholder="Search your tasks...">
+                </div>
+                <div class="top-icons ml-auto">
+                    <i class="far fa-bell" style="cursor: pointer;"></i>
+                    <a href="/app/profile.html" style="text-decoration: none; display: flex; align-items: center;">
+                        <img id="navProfileImage" src="https://cdn-icons-png.flaticon.com/512/64/64572.png" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; background-color: #f0edff; padding: 3px; border: 1px solid #e1d9ff;">
+                    </a>
+                </div>
+            </header>
+
+            <!-- BACK TO DASHBOARD -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="/app/index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- PAGE HEADER -->
+            <section class="cal-page-header">
+                <div class="cal-title-wrap">
+                    <div class="cal-title-icon">
+                        <i class="far fa-calendar-alt"></i>
+                    </div>
+                    <div>
+                        <h2>Calendar</h2>
+                        <p>View your schedule and stay organized.</p>
+                    </div>
+                </div>
+                <button class="btn-new-task-top" id="topNewTaskBtn">
+                    <i class="fas fa-plus"></i> New Task
+                </button>
+            </section>
+
+            <!-- MAIN CALENDAR LAYOUT -->
+            <div class="cal-layout">
+                <!-- LEFT: CALENDAR AREA -->
+                <div class="cal-main-card">
+                    <!-- Controls Row -->
+                    <div class="cal-toolbar">
+                        <div class="cal-view-switch">
+                            <button class="view-btn active" data-view="month">
+                                <i class="far fa-calendar"></i> Month
+                            </button>
+                            <button class="view-btn" data-view="week">
+                                <i class="far fa-calendar-alt"></i> Week
+                            </button>
+                            <button class="view-btn" data-view="day">
+                                <i class="far fa-clock"></i> Day
+                            </button>
+                        </div>
+
+                        <div class="cal-nav-controls">
+                            <button class="cal-nav-btn" id="prevPeriodBtn"><i class="fas fa-chevron-left"></i></button>
+                            <h4 id="calPeriodTitle" class="mb-0">December 2026</h4>
+                            <button class="cal-nav-btn" id="nextPeriodBtn"><i class="fas fa-chevron-right"></i></button>
+                            <button class="cal-today-btn" id="todayBtn">Today</button>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Grid Container -->
+                    <div id="calendarViewContainer" class="calendar-view-container"></div>
+
+                    <!-- Legend -->
+                    <div class="cal-legend" id="calLegend">
+                        <span class="legend-item"><span class="legend-dot todo"></span> To Do</span>
+                        <span class="legend-item"><span class="legend-dot progress"></span> In Progress</span>
+                        <span class="legend-item"><span class="legend-dot done"></span> Completed</span>
+                    </div>
+                </div>
+
+                <!-- RIGHT: SELECTED DATE & UPCOMING -->
+                <aside class="cal-side-panel">
+                    <!-- Selected Date Card -->
+                    <div class="selected-date-card">
+                        <div class="sd-header">
+                            <div class="sd-icon"><i class="far fa-calendar-check"></i></div>
+                            <div>
+                                <p class="sd-label">Selected Date</p>
+                                <h3 class="sd-date" id="selectedDateTitle">--</h3>
+                                <p class="sd-sub" id="selectedDateSub">--</p>
+                            </div>
+                        </div>
+
+                        <div class="sd-task-list" id="selectedDateTasks"></div>
+
+                        <button class="btn-add-task-date" id="addTaskForDateBtn">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+
+                    <!-- Upcoming Tasks Card -->
+                    <div class="upcoming-card">
+                        <div class="upcoming-header">
+                            <div class="upcoming-title">
+                                <span class="up-icon"><i class="fas fa-bolt"></i></span>
+                                <h5 class="mb-0">Upcoming Tasks</h5>
+                            </div>
+                        </div>
+                        <div class="upcoming-list" id="upcomingTasksList"></div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="pro-footer mt-auto">
+                <div class="footer-top">
+                    <div class="footer-col">
+                        <h3 class="footer-logo"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                        <p class="text-muted">Plan better. Get things done.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Explore</h5>
+                        <a href="/app/index.html">Dashboard</a>
+                        <a href="/app/index.html">My Tasks</a>
+                        <a href="/app/calendar.html">Calendar</a>
+                        <a href="/app/index.html">Completed Tasks</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Support</h5>
+                        <a href="#">Help & Support</a>
+                        <a href="#">FAQs</a>
+                        <a href="#">Send Feedback</a>
+                    </div>
+                    <div class="footer-col copy-col">
+                        <p>© 2026 TaskFlow. All rights reserved.</p>
+                        <p class="footer-quote">A simpler way to stay on top of your day.</p>
+                    </div>
+                </div>
+                <div class="footer-wave">
+                    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#e1d9ff"></path>
+                    </svg>
+                </div>
+            </footer>
+        </main>
+    </div>
+</div>
+
+<!-- TASK MODAL (hidden by default via CSS) -->
+<div class="task-modal-overlay" id="taskModalOverlay">
+    <div class="task-modal">
+        <div class="task-modal-header">
+            <h4 id="modalTitle">Add New Task</h4>
+            <button class="modal-close-btn" id="closeModalBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="calTaskForm">
+            <input type="hidden" id="modalTaskId">
+
+            <div class="modal-field">
+                <label>Task Title</label>
+                <input type="text" id="modalTaskTitle" placeholder="What needs to be done?" required>
+            </div>
+
+            <div class="modal-field">
+                <label>Due Date</label>
+                <input type="date" id="modalTaskDate" required>
+            </div>
+
+            <div class="modal-row">
+                <div class="modal-field">
+                    <label>Priority</label>
+                    <select id="modalTaskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="modal-field">
+                    <label>Status</label>
+                    <select id="modalTaskStatus">
+                        <option value="todo">To Do</option>
+                        <option value="progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-cancel" id="cancelModalBtn">Cancel</button>
+                <button type="submit" class="btn-modal-save">Save Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/app/calendar.js?v=15"></script>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        if (sidebar) sidebar.classList.toggle("active");
+        if (overlay) overlay.classList.toggle("active");
+    }
+</script>
+<script src="/app/theme-init.js?v=11"></script>
+<script src="/app/common-toast.js?v=220"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders | TaskFlow</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/app/style.css?v=7777">
+    <link rel="stylesheet" href="/app/reminders.css?v=50">
+</head>
+<body>
+
+<div id="toastContainer" class="toast-container"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="logo mb-0"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                <button class="btn btn-sm btn-light d-md-none" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <hr>
+            <nav class="sidebar-menu">
+                <a href="/app/index.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="/app/profile.html" class="menu-item"><i class="far fa-user"></i> Account</a>
+                <a href="/app/general.html" class="menu-item"><i class="fas fa-cog"></i> General</a>
+                <a href="/app/calendar.html" class="menu-item"><i class="far fa-calendar-alt"></i> Calendar</a>
+                <a href="/app/tasks.html" class="menu-item"><i class="fas fa-chart-line"></i> Productivity</a>
+                <a href="/app/teams.html" class="menu-item"><i class="fas fa-users"></i> Teams</a>
+                <a href="/app/reminders.html" class="menu-item active"><i class="far fa-bell"></i> Reminders</a>
+                <a href="/app/theme.html" class="menu-item"><i class="fas fa-palette"></i> Theme</a>
+                <hr>
+                <a href="/app/help.html" class="menu-item"><i class="far fa-question-circle"></i> Help & Feedback</a>
+                <a href="/app/about.html" class="menu-item"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+
+            <div class="sidebar-promo">
+                <div class="promo-icon-wrap">
+                    <span class="promo-sparkle"><i class="fas fa-star"></i></span>
+                    <div class="promo-icon"><i class="fas fa-check"></i></div>
+                </div>
+                <p class="promo-text">Plan better.<br>Get things done.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <header class="top-bar">
+                <button class="btn btn-light d-md-none mr-2" onclick="toggleSidebar()" style="border-radius: 8px;">
+                    <i class="fas fa-bars" style="font-size: 18px; color: #6c5cc7;"></i>
+                </button>
+
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="remSearchInput" placeholder="Search your reminders...">
+                </div>
+                <div class="top-icons ml-auto">
+                    <i class="far fa-bell" id="bellIcon" style="cursor: pointer;"></i>
+                    <a href="/app/profile.html" style="text-decoration: none; display: flex; align-items: center;">
+                        <img id="navProfileImage" src="https://cdn-icons-png.flaticon.com/512/64/64572.png" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; background-color: #f0edff; padding: 3px; border: 1px solid #e1d9ff;">
+                    </a>
+                </div>
+            </header>
+
+            <!-- BACK TO DASHBOARD -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="/app/index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- PAGE HEADER -->
+            <section class="rem-page-header">
+                <div>
+                    <p class="welcome-text">REMINDERS</p>
+                    <h2>Reminders & Deadlines</h2>
+                    <p class="welcome-description">Track overdue tasks and never miss a deadline.</p>
+                </div>
+                <button class="btn-new-reminder" id="newReminderBtn">
+                    <i class="fas fa-plus"></i> New Reminder
+                </button>
+            </section>
+
+            <!-- FILTER PILLS WITH COUNTS -->
+            <div class="rem-filter-row">
+                <button class="rem-pill active" data-filter="all" id="filterAll">
+                    All <span class="pill-count" id="cntAll">0</span>
+                </button>
+                <button class="rem-pill" data-filter="overdue" id="filterOverdue">
+                    Overdue <span class="pill-count" id="cntOverdue">0</span>
+                </button>
+                <button class="rem-pill" data-filter="today" id="filterToday">
+                    Today <span class="pill-count" id="cntToday">0</span>
+                </button>
+                <button class="rem-pill" data-filter="upcoming" id="filterUpcoming">
+                    Upcoming <span class="pill-count" id="cntUpcoming">0</span>
+                </button>
+            </div>
+
+            <!-- SKELETON -->
+            <div id="remSkeleton" class="rem-skeleton-wrap">
+                <div class="skeleton-banner"></div>
+                <div class="row">
+                    <div class="col-12 col-lg-4 mb-3"><div class="skeleton-col"></div></div>
+                    <div class="col-12 col-lg-4 mb-3"><div class="skeleton-col"></div></div>
+                    <div class="col-12 col-lg-4 mb-3"><div class="skeleton-col"></div></div>
+                </div>
+            </div>
+
+            <!-- BANNER -->
+            <div id="remBanner" class="rem-banner d-none"></div>
+
+            <!-- EMPTY OVERALL STATE -->
+            <div id="remEmptyState" class="rem-empty-state d-none">
+                <div class="rem-empty-card">
+                    <div class="rem-empty-icon"><i class="far fa-bell"></i></div>
+                    <h3>No reminders yet</h3>
+                    <p>Add a due date to your tasks to track deadlines here.</p>
+                    <button class="btn-new-reminder" id="emptyNewReminderBtn">
+                        <i class="fas fa-plus"></i> New Reminder
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRID BOARD -->
+            <div id="remBoardWrap" class="d-none">
+                <div id="remBoard" class="rem-grid-board"></div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="pro-footer mt-auto">
+                <div class="footer-top">
+                    <div class="footer-col">
+                        <h3 class="footer-logo"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                        <p class="text-muted">Plan better. Get things done.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Explore</h5>
+                        <a href="/app/index.html">Dashboard</a>
+                        <a href="/app/index.html">My Tasks</a>
+                        <a href="/app/calendar.html">Calendar</a>
+                        <a href="/app/index.html">Completed Tasks</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Support</h5>
+                        <a href="#">Help & Support</a>
+                        <a href="#">FAQs</a>
+                        <a href="#">Send Feedback</a>
+                    </div>
+                    <div class="footer-col copy-col">
+                        <p>© 2026 TaskFlow. All rights reserved.</p>
+                        <p class="footer-quote">A simpler way to stay on top of your day.</p>
+                    </div>
+                </div>
+                <div class="footer-wave">
+                    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#e1d9ff"></path>
+                    </svg>
+                </div>
+            </footer>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="rem-modal-overlay" id="remModalOverlay">
+    <div class="rem-modal">
+        <div class="rem-modal-header">
+            <h4 id="remModalTitle">New Reminder</h4>
+            <button type="button" class="rem-modal-close" id="remModalCloseBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="remForm">
+            <input type="hidden" id="remTaskId">
+            <div class="rem-field">
+                <label for="remTitleInput">Task Title</label>
+                <input type="text" id="remTitleInput" placeholder="What needs to be done?" required>
+            </div>
+            <div class="rem-field">
+                <label for="remDateInput">Due Date</label>
+                <input type="date" id="remDateInput" required>
+            </div>
+            <div class="rem-row">
+                <div class="rem-field">
+                    <label for="remPriorityInput">Priority</label>
+                    <select id="remPriorityInput">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="rem-field">
+                    <label for="remStatusInput">Status</label>
+                    <select id="remStatusInput">
+                        <option value="todo">To Do</option>
+                        <option value="progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+            </div>
+            <div class="rem-modal-actions">
+                <button type="button" class="rem-btn-cancel" id="remCancelBtn">Cancel</button>
+                <button type="submit" class="rem-btn-save" id="remSaveBtn">Save Reminder</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- SNOOZE POPOVER -->
+<div id="snoozePopover" class="snooze-popover d-none">
+    <button type="button" class="snooze-opt" data-days="1">Tomorrow</button>
+    <button type="button" class="snooze-opt" data-days="3">+3 Days</button>
+    <button type="button" class="snooze-opt" data-days="7">Next Week</button>
+</div>
+
+<script src="/app/reminders.js?v=45"></script>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        if (sidebar) sidebar.classList.toggle("active");
+        if (overlay) overlay.classList.toggle("active");
+    }
+</script>
+<script src="/app/common-toast.js?v=220"></script>
+<script src="/app/theme-init.js?v=11"></script>
+</body>
+</html>

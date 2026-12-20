@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | TaskFlow</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/app/style.css?v=7777">
+    <link rel="stylesheet" href="/app/profile.css?v=50">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="logo mb-0"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                <button class="btn btn-sm btn-light d-md-none" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <hr>
+            <nav class="sidebar-menu">
+                <a href="/app/index.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="/app/profile.html" class="menu-item active"><i class="far fa-user"></i> Account</a>
+                <a href="/app/general.html" class="menu-item"><i class="fas fa-cog"></i> General</a>
+                <a href="/app/calendar.html" class="menu-item"><i class="far fa-calendar-alt"></i> Calendar</a>
+                <a href="/app/tasks.html" class="menu-item"><i class="fas fa-chart-line"></i> Productivity</a>
+                <a href="/app/teams.html" class="menu-item"><i class="fas fa-users"></i> Teams</a>
+                <a href="/app/reminders.html" class="menu-item"><i class="far fa-bell"></i> Reminders</a>
+                <a href="/app/theme.html" class="menu-item"><i class="fas fa-palette"></i> Theme</a>
+                <hr>
+                <a href="/app/help.html" class="menu-item"><i class="far fa-question-circle"></i> Help & Feedback</a>
+                <a href="/app/about.html" class="menu-item"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+
+            <!-- Sidebar Promo Card -->
+            <div class="sidebar-promo">
+                <div class="promo-icon-wrap">
+                    <span class="promo-sparkle">
+                        <i class="fas fa-star"></i>
+                    </span>
+                    <div class="promo-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <p class="promo-text">Plan better.<br>Get things done.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <header class="top-bar">
+                <button class="btn btn-light d-md-none mr-3" onclick="toggleSidebar()" style="border-radius: 8px;">
+                    <i class="fas fa-bars" style="font-size: 18px; color: #6c5cc7;"></i>
+                </button>
+
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="search" placeholder="Search your tasks...">
+                </div>
+                <div class="top-icons ml-auto">
+                    <i class="far fa-bell" style="cursor: pointer;"></i>
+                    <a href="/app/profile.html" style="text-decoration: none; display: flex; align-items: center;">
+                        <img id="navProfileImage" src="https://cdn-icons-png.flaticon.com/512/64/64572.png" alt="Profile">
+                    </a>
+                </div>
+            </header>
+
+            <!-- BACK & LOGOUT -->
+            <div class="action-row">
+                <a href="/app/index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <button onclick="logout()" class="btn-outline" style="color: #e04d5c; border-color: #e04d5c;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <section class="welcome-section mb-4">
+                <div>
+                    <p class="welcome-text">ACCOUNT PROFILE</p>
+                    <h2>My Account</h2>
+                    <p class="welcome-description">Manage your personal information and security.</p>
+                </div>
+            </section>
+
+            <!-- PROFILE HEADER -->
+            <div class="profile-header-card">
+                <div class="d-flex flex-column flex-md-row align-items-center" style="gap: 25px;">
+                    <div class="profile-img-wrapper">
+                        <img id="profileImagePreview" src="https://cdn-icons-png.flaticon.com/512/64/64572.png" alt="Profile" class="profile-img">
+                    </div>
+                    <div class="text-center text-md-left">
+                        <h3 id="profileName" style="font-weight: 700; margin-bottom: 5px;">Loading...</h3>
+                        <p id="profileEmail" style="color: #898797; margin-bottom: 10px;">Loading...</p>
+                        <div class="image-actions justify-content-center justify-content-md-start">
+                            <label for="imageUpload" class="btn-save" style="padding: 6px 12px; font-size: 13px; margin: 0;"><i class="fas fa-folder-open"></i> Upload</label>
+                            <input type="file" id="imageUpload" accept="image/*" class="d-none">
+                            <button id="openCameraBtn" class="btn-outline" style="padding: 6px 12px; font-size: 13px;"><i class="fas fa-camera"></i> Take Photo</button>
+                            <button id="deleteImageBtn" class="btn-danger-outline d-none" style="padding: 6px 12px; font-size: 13px;"><i class="fas fa-trash-alt"></i> Remove</button>
+                            <button id="uploadBtn" class="btn-save d-none" style="padding: 6px 12px; font-size: 13px;"><i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cameraContainer" class="d-none mt-3">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" class="d-none"></canvas>
+                    <div class="camera-actions">
+                        <button id="captureBtn" class="btn-save">Capture</button>
+                        <button id="closeCameraBtn" class="btn-danger-outline">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN GRID -->
+            <div class="row">
+                <!-- LEFT COLUMN -->
+                <div class="col-12 col-lg-6 mb-4">
+                    <div class="info-card">
+                        <h5>Basic Information</h5>
+                        <div class="row">
+                            <div class="col-12 form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profileFullName" class="form-control">
+                            </div>
+                            <div class="col-12 form-group">
+                                <label>Username</label>
+                                <input type="text" id="profileUsername" class="form-control" placeholder="username">
+                            </div>
+                            <div class="col-12 form-group">
+                                <label>Bio / Role</label>
+                                <textarea id="profileBio" class="form-control" placeholder="Personal productivity workspace"></textarea>
+                            </div>
+                            <div class="col-12 form-group">
+                                <label>Timezone</label>
+                                <select id="profileTimezone" class="form-control">
+                                    <option value="Asia/Kolkata">Asia/Kolkata</option>
+                                    <option value="UTC">UTC</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button class="btn-save" id="saveBasicInfoBtn">Save Profile</button>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h5>Email & Communication</h5>
+                        <div class="form-group mb-3">
+                            <label>Current Email</label>
+                            <input type="email" id="currentEmail" class="form-control" disabled style="background-color: #f0edff;">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>New Email</label>
+                            <input type="email" placeholder="name@example.com" class="form-control">
+                        </div>
+                        <div class="text-right">
+                            <button class="btn-outline">Update Email</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="col-12 col-lg-6 mb-4">
+                    <div class="info-card">
+                        <h5>Security Controls</h5>
+                        <p class="desc">Use at least eight characters and keep your workspace protected.</p>
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" id="currentPassword" class="form-control">
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 form-group">
+                                <label>New Password</label>
+                                <input type="password" id="newPassword" class="form-control">
+                            </div>
+                            <div class="col-12 col-md-6 form-group">
+                                <label>Confirm Password</label>
+                                <input type="password" id="confirmPassword" class="form-control">
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button class="btn-save" id="changePasswordBtn">Update Password</button>
+                        </div>
+                    </div>
+
+                    <div class="danger-zone-card">
+                        <h5>Danger Zone</h5>
+                        <p>This action permanently removes your account and settings.</p>
+                        <div class="form-group mb-3">
+                            <label>Type DELETE to confirm</label>
+                            <input type="text" id="deleteConfirmInput" class="form-control" placeholder="DELETE">
+                        </div>
+                        <div class="text-right">
+                            <button class="btn-danger-outline" id="deleteAccountBtn">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="pro-footer mt-auto">
+                <div class="footer-top">
+                    <div class="footer-col">
+                        <h3 class="footer-logo"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                        <p class="text-muted">Plan better. Get things done.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Explore</h5>
+                        <a href="/app/index.html">Dashboard</a>
+                        <a href="/app/index.html">My Tasks</a>
+                        <a href="/app/calendar.html">Calendar</a>
+                        <a href="/app/index.html">Completed Tasks</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Support</h5>
+                        <a href="#">Help & Support</a>
+                        <a href="#">FAQs</a>
+                        <a href="#">Send Feedback</a>
+                    </div>
+                    <div class="footer-col copy-col">
+                        <p>© 2026 TaskFlow. All rights reserved.</p>
+                        <p class="footer-quote">A simpler way to stay on top of your day.</p>
+                    </div>
+                </div>
+                <div class="footer-wave">
+                    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#e1d9ff"></path>
+                    </svg>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+</div>
+
+<script src="/app/profile.js?v=4"></script>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        if (sidebar) sidebar.classList.toggle("active");
+        if (overlay) overlay.classList.toggle("active");
+    }
+</script>
+
+<script src="/app/common-toast.js?v=220"></script>
+<!-- UNIVERSAL TOAST + ALERT OVERRIDE + BELL ICON (Inline, no external file) -->
+<script>
+(function () {
+    // Inject CSS
+    if (!document.getElementById("tfToastStyles")) {
+        const style = document.createElement("style");
+        style.id = "tfToastStyles";
+        style.innerHTML = `
+            .toast-container { position: fixed; top: 20px; right: 20px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; }
+            .custom-toast { min-width: 240px; max-width: 360px; background: linear-gradient(135deg,#6c5cc7 0%,#8c7ae6 100%); color: #fff; padding: 13px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(108,92,199,.35); transform: translateX(120%); opacity: 0; transition: transform .3s ease, opacity .3s ease; font-family: "Roboto", sans-serif; }
+            .custom-toast.show { transform: translateX(0); opacity: 1; }
+            .custom-toast.error { background: linear-gradient(135deg,#e04d5c 0%,#f07a86 100%); box-shadow: 0 8px 24px rgba(224,77,92,.35); }
+            .custom-toast.success { background: linear-gradient(135deg,#24a77c 0%,#4ad6a6 100%); box-shadow: 0 8px 24px rgba(36,167,124,.35); }
+            .top-icons .fa-bell, #bellIcon { position: relative; display: inline-block; cursor: pointer; }
+            .bell-dot { position: absolute; top: -2px; right: -3px; width: 7px; height: 7px; background: #e04d5c; border-radius: 50%; border: 1.5px solid #f7f6ff; pointer-events: none; }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function getContainer() {
+        let c = document.getElementById("toastContainer");
+        if (!c) {
+            c = document.createElement("div");
+            c.id = "toastContainer";
+            c.className = "toast-container";
+            document.body.appendChild(c);
+        }
+        return c;
+    }
+
+    window.showTaskFlowToast = function (message, type = "info") {
+        const container = getContainer();
+        const toast = document.createElement("div");
+        toast.className = `custom-toast ${type}`;
+        const icon = type === "success" ? "fa-check-circle" : type === "error" ? "fa-exclamation-circle" : "fa-info-circle";
+        toast.innerHTML = `<i class="fas ${icon}"></i> <span>${message}</span>`;
+        container.appendChild(toast);
+        requestAnimationFrame(() => setTimeout(() => toast.classList.add("show"), 30));
+        setTimeout(() => { toast.classList.remove("show"); setTimeout(() => toast.remove(), 300); }, 3000);
+    };
+
+    function detectType(msg) {
+        const m = (msg || "").toLowerCase();
+        const err = ["error","failed","invalid","incorrect","cannot","not found","denied","required","empty","wrong","already"];
+        const ok = ["success","saved","updated","changed","removed","deleted","created","uploaded","added","done","successfully"];
+        if (err.some(w => m.includes(w))) return "error";
+        if (ok.some(w => m.includes(w))) return "success";
+        return "info";
+    }
+
+    // Override alert globally
+    window.alert = function (message) {
+        window.showTaskFlowToast(message, detectType(message));
+    };
+
+    function enhanceBell() {
+        document.querySelectorAll(".top-icons .fa-bell, #bellIcon").forEach(bell => {
+            if (!bell.querySelector(".bell-dot")) {
+                const dot = document.createElement("span");
+                dot.className = "bell-dot";
+                bell.appendChild(dot);
+            }
+        });
+    }
+
+    document.addEventListener("click", function (e) {
+        const bell = e.target.closest(".top-icons .fa-bell, #bellIcon");
+        if (bell) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            window.showTaskFlowToast("No new notifications", "info");
+        }
+    }, true);
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", enhanceBell);
+    } else {
+        enhanceBell();
+    }
+})();
+</script>
+<script src="/app/theme-init.js?v=11"></script>
+</body>
+</html>

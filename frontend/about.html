@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | TaskFlow</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/app/style.css?v=7777">
+
+    <!-- Global Theme Engine -->
+    <script src="/app/theme-init.js?v=11"></script>
+
+    <style>
+        .about-page-header { margin-bottom: 18px; }
+        .about-page-header h2 { font-size: 27px; font-weight: 700; margin: 4px 0; color: var(--text-main, #29283a); }
+
+        .about-hero-card {
+            background: var(--bg-card, #ffffff);
+            border: 1px solid var(--border-color, #eeedf3);
+            border-radius: var(--radius-md, 16px);
+            padding: 22px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            box-shadow: 0 6px 22px rgba(50, 40, 100, 0.04);
+            margin-bottom: 20px;
+        }
+
+        .about-hero-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .about-logo-tile {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent, #6c5cc7), var(--accent-hover, #5544b2));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(108, 92, 199, 0.28);
+        }
+
+        .about-hero-left h3 {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--accent, #6554c0);
+            margin: 0 0 2px;
+        }
+
+        .about-hero-left .tagline {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main, #555365);
+            margin: 0 0 4px;
+        }
+
+        .about-hero-left .desc {
+            font-size: 12.5px;
+            color: var(--text-muted, #898797);
+            margin: 0;
+            max-width: 520px;
+        }
+
+        .about-version-pill {
+            background: var(--accent-soft, #f0edff);
+            color: var(--accent, #6c5cc7);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .about-main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+            margin-bottom: 28px;
+        }
+
+        .about-features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .about-feature-card {
+            background: var(--bg-card, #ffffff);
+            border: 1px solid var(--border-color, #eeedf3);
+            border-radius: var(--radius-md, 12px);
+            padding: 14px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            box-shadow: 0 4px 14px rgba(50, 40, 100, 0.03);
+            transition: 0.2s;
+        }
+
+        .about-feature-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent, #6c5cc7);
+        }
+
+        .about-feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--accent-soft, #f0edff);
+            color: var(--accent, #6c5cc7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .about-feature-card h6 {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main, #29283a);
+            margin: 0 0 3px;
+        }
+
+        .about-feature-card p {
+            font-size: 11.5px;
+            color: var(--text-muted, #898797);
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        .about-tech-card {
+            background: var(--bg-card, #ffffff);
+            border: 1px solid var(--border-color, #eeedf3);
+            border-radius: var(--radius-md, 16px);
+            padding: 20px 22px;
+            box-shadow: 0 6px 22px rgba(50, 40, 100, 0.04);
+        }
+
+        .about-tech-card h5 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main, #29283a);
+            margin-bottom: 14px;
+        }
+
+        .tech-row {
+            margin-bottom: 12px;
+        }
+
+        .tech-row:last-child { margin-bottom: 0; }
+
+        .tech-row .tech-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--accent, #6c5cc7);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 3px;
+        }
+
+        .tech-row .tech-val {
+            font-size: 12.5px;
+            color: var(--text-muted, #555365);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .tech-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .tech-chip {
+            background: var(--bg-surface, #f7f6ff);
+            border: 1px solid var(--border-color, #eeedf3);
+            color: var(--text-main, #555365);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        @media (max-width: 991px) {
+            .about-main-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 575px) {
+            .about-features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="toastContainer" class="toast-container"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="logo mb-0"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                <button class="btn btn-sm btn-light d-md-none" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <hr>
+            <nav class="sidebar-menu">
+                <a href="/app/index.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="/app/profile.html" class="menu-item"><i class="far fa-user"></i> Account</a>
+                <a href="/app/general.html" class="menu-item"><i class="fas fa-cog"></i> General</a>
+                <a href="/app/calendar.html" class="menu-item"><i class="far fa-calendar-alt"></i> Calendar</a>
+                <a href="/app/tasks.html" class="menu-item"><i class="fas fa-chart-line"></i> Productivity</a>
+                <a href="/app/teams.html" class="menu-item"><i class="fas fa-users"></i> Teams</a>
+                <a href="/app/reminders.html" class="menu-item"><i class="far fa-bell"></i> Reminders</a>
+                <a href="/app/theme.html" class="menu-item"><i class="fas fa-palette"></i> Theme</a>
+                <hr>
+                <a href="/app/help.html" class="menu-item"><i class="far fa-question-circle"></i> Help & Feedback</a>
+                <a href="/app/about.html" class="menu-item active"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+
+            <div class="sidebar-promo">
+                <div class="promo-icon-wrap">
+                    <span class="promo-sparkle"><i class="fas fa-star"></i></span>
+                    <div class="promo-icon"><i class="fas fa-check"></i></div>
+                </div>
+                <p class="promo-text">Plan better.<br>Get things done.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <header class="top-bar">
+                <button class="btn btn-light d-md-none mr-2" onclick="toggleSidebar()" style="border-radius: 8px;">
+                    <i class="fas fa-bars" style="font-size: 18px; color: #6c5cc7;"></i>
+                </button>
+
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="search" placeholder="Search your tasks...">
+                </div>
+                <div class="top-icons ml-auto">
+                    <i class="far fa-bell" id="bellIcon" style="cursor: pointer;"></i>
+                    <a href="/app/profile.html" style="text-decoration: none; display: flex; align-items: center;">
+                        <img id="navProfileImage" src="https://cdn-icons-png.flaticon.com/512/64/64572.png" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; background-color: #f0edff; padding: 3px; border: 1px solid #e1d9ff;">
+                    </a>
+                </div>
+            </header>
+
+            <!-- BACK TO DASHBOARD -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="/app/index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- PAGE HEADER -->
+            <section class="about-page-header">
+                <div>
+                    <p class="welcome-text">ABOUT TASKFLOW</p>
+                    <h2>About TaskFlow</h2>
+                    <p class="welcome-description">A smart productivity workspace designed for students, professionals and teams.</p>
+                </div>
+            </section>
+
+            <!-- HERO BRAND CARD -->
+            <div class="about-hero-card">
+                <div class="about-hero-left">
+                    <div class="about-logo-tile"><i class="fas fa-tasks"></i></div>
+                    <div>
+                        <h3>TaskFlow</h3>
+                        <p class="tagline">Plan better. Get things done.</p>
+                        <p class="desc">Unified dashboard for tasks, calendar, reminders, productivity analytics and custom themes — all backed by a secure FastAPI + MySQL engine.</p>
+                    </div>
+                </div>
+                <span class="about-version-pill"><i class="fas fa-shield-alt"></i> v2.0 • Secure Auth</span>
+            </div>
+
+            <!-- MAIN GRID -->
+            <div class="about-main-grid">
+
+                <!-- 6 Feature cards -->
+                <div class="about-features-grid">
+                    <div class="about-feature-card">
+                        <div class="about-feature-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div>
+                            <h6>Task Board</h6>
+                            <p>To Do, In Progress & Done workflow with priorities and due dates.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature-card">
+                        <div class="about-feature-icon"><i class="far fa-calendar-alt"></i></div>
+                        <div>
+                            <h6>Smart Calendar</h6>
+                            <p>Month, Week & Day views with color-coded status indicators.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature-card">
+                        <div class="about-feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <div>
+                            <h6>Productivity Analytics</h6>
+                            <p>Completion ring, trend charts, daily performance & priority breakdown.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature-card">
+                        <div class="about-feature-icon"><i class="far fa-bell"></i></div>
+                        <div>
+                            <h6>Reminders</h6>
+                            <p>Overdue alerts, snooze options and quick complete actions.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature-card">
+                        <div class="about-feature-icon"><i class="fas fa-palette"></i></div>
+                        <div>
+                            <h6>Theme Studio</h6>
+                            <p>Light & Dark modes, 6 curated palettes and custom accent colors.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature-card">
+                        <div class="about-feature-icon"><i class="fas fa-lock"></i></div>
+                        <div>
+                            <h6>Account Security</h6>
+                            <p>Argon2 password hashing, JWT sessions and profile photo controls.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Card -->
+                <div class="about-tech-card">
+                    <h5>Technology Stack</h5>
+
+                    <div class="tech-row">
+                        <span class="tech-label">Frontend</span>
+                        <div class="tech-chips">
+                            <span class="tech-chip">HTML5</span>
+                            <span class="tech-chip">CSS3</span>
+                            <span class="tech-chip">Bootstrap 4</span>
+                            <span class="tech-chip">JavaScript</span>
+                            <span class="tech-chip">Chart.js</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-row">
+                        <span class="tech-label">Backend & Database</span>
+                        <div class="tech-chips">
+                            <span class="tech-chip">Python FastAPI</span>
+                            <span class="tech-chip">SQLAlchemy</span>
+                            <span class="tech-chip">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-row">
+                        <span class="tech-label">Authentication</span>
+                        <div class="tech-chips">
+                            <span class="tech-chip">JWT Tokens</span>
+                            <span class="tech-chip">Argon2 Hashing</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-row">
+                        <span class="tech-label">Workspace Highlights</span>
+                        <div class="tech-chips">
+                            <span class="tech-chip">Responsive UI</span>
+                            <span class="tech-chip">Theme Engine</span>
+                            <span class="tech-chip">Dynamic Settings</span>
+                            <span class="tech-chip">Toast Notifications</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="pro-footer mt-auto">
+                <div class="footer-top">
+                    <div class="footer-col">
+                        <h3 class="footer-logo"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                        <p class="text-muted">Plan better. Get things done.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Explore</h5>
+                        <a href="/app/index.html">Dashboard</a>
+                        <a href="/app/index.html">My Tasks</a>
+                        <a href="/app/calendar.html">Calendar</a>
+                        <a href="/app/index.html">Completed Tasks</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Support</h5>
+                        <a href="/app/help.html">Help & Support</a>
+                        <a href="/app/help.html">FAQs</a>
+                        <a href="/app/help.html">Send Feedback</a>
+                    </div>
+                    <div class="footer-col copy-col">
+                        <p>© 2026 TaskFlow. All rights reserved.</p>
+                        <p class="footer-quote">A simpler way to stay on top of your day.</p>
+                    </div>
+                </div>
+                <div class="footer-wave">
+                    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#e1d9ff"></path>
+                    </svg>
+                </div>
+            </footer>
+        </main>
+    </div>
+</div>
+
+<script src="/app/common-toast.js?v=220"></script>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        if (sidebar) sidebar.classList.toggle("active");
+        if (overlay) overlay.classList.toggle("active");
+    }
+
+    // Load user avatar in navbar
+    (function () {
+        const token = localStorage.getItem("taskflow_token");
+        if (!token) return;
+        fetch("http://127.0.0.1:8000/api/me", {
+            headers: { "Authorization": `Bearer ${token}` }
+        }).then(r => r.ok ? r.json() : null).then(me => {
+            if (!me) return;
+            const img = document.getElementById("navProfileImage");
+            if (img && me.profile_image) {
+                img.src = `http://127.0.0.1:8000${me.profile_image}?t=${Date.now()}`;
+                img.style.backgroundColor = "transparent";
+                img.style.padding = "0";
+            }
+        }).catch(() => {});
+    })();
+</script>
+</body>
+</html>

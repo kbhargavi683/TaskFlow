@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Studio | TaskFlow</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/app/style.css?v=7777">
+    <link rel="stylesheet" href="/app/theme.css?v=10">
+
+    <!-- Global Theme Engine (loads early so saved theme applies immediately) -->
+    <script src="/app/theme-init.js?v=10"></script>
+</head>
+<body>
+
+<div id="toastContainer" class="toast-container"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="logo mb-0"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                <button class="btn btn-sm btn-light d-md-none" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <hr>
+            <nav class="sidebar-menu">
+                <a href="/app/index.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="/app/profile.html" class="menu-item"><i class="far fa-user"></i> Account</a>
+                <a href="/app/general.html" class="menu-item"><i class="fas fa-cog"></i> General</a>
+                <a href="/app/calendar.html" class="menu-item"><i class="far fa-calendar-alt"></i> Calendar</a>
+                <a href="/app/tasks.html" class="menu-item"><i class="fas fa-chart-line"></i> Productivity</a>
+                <a href="/app/teams.html" class="menu-item"><i class="fas fa-users"></i> Teams</a>
+                <a href="/app/reminders.html" class="menu-item"><i class="far fa-bell"></i> Reminders</a>
+                <a href="/app/theme.html" class="menu-item active"><i class="fas fa-palette"></i> Theme</a>
+                <hr>
+                <a href="/app/help.html" class="menu-item"><i class="far fa-question-circle"></i> Help & Feedback</a>
+                <a href="/app/about.html" class="menu-item"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+
+            <div class="sidebar-promo">
+                <div class="promo-icon-wrap">
+                    <span class="promo-sparkle"><i class="fas fa-star"></i></span>
+                    <div class="promo-icon"><i class="fas fa-check"></i></div>
+                </div>
+                <p class="promo-text">Plan better.<br>Get things done.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <header class="top-bar">
+                <button class="btn btn-light d-md-none mr-2" onclick="toggleSidebar()" style="border-radius: 8px;">
+                    <i class="fas fa-bars" style="font-size: 18px; color: #6c5cc7;"></i>
+                </button>
+
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="search" placeholder="Search your tasks...">
+                </div>
+                <div class="top-icons ml-auto">
+                    <i class="far fa-bell" id="bellIcon" style="cursor: pointer;"></i>
+                    <a href="/app/profile.html" style="text-decoration: none; display: flex; align-items: center;">
+                        <img id="navProfileImage" src="https://cdn-icons-png.flaticon.com/512/64/64572.png" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; background-color: #f0edff; padding: 3px; border: 1px solid #e1d9ff;">
+                    </a>
+                </div>
+            </header>
+
+            <!-- BACK BUTTON -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="/app/index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- PAGE HEADER -->
+            <section class="theme-page-header">
+                <div>
+                    <p class="welcome-text">APPEARANCE STUDIO</p>
+                    <h2>Theme Studio</h2>
+                    <p class="welcome-description">Personalize your workspace with curated themes, custom accents and live dashboard preview.</p>
+                </div>
+                <div class="theme-top-actions">
+                    <button type="button" class="btn-theme-reset" id="resetThemeBtn">
+                        <i class="fas fa-undo"></i> Reset Default
+                    </button>
+                    <button type="button" class="btn-theme-save" id="saveThemeBtn">
+                        <i class="fas fa-save"></i> Save Theme
+                    </button>
+                </div>
+            </section>
+
+            <div class="theme-studio-layout">
+
+                <!-- LEFT: CONTROLS -->
+                <div class="theme-controls">
+
+                    <!-- 1. Workspace Mode -->
+                    <div class="theme-card">
+                        <h5 class="theme-card-title">1. Workspace Mode</h5>
+                        <p class="theme-card-sub">Choose how TaskFlow looks in your browser</p>
+
+                        <div class="mode-segmented" id="modeSegmented">
+                            <button type="button" class="mode-btn" data-mode="light">
+                                <i class="fas fa-sun"></i> Light
+                            </button>
+                            <button type="button" class="mode-btn" data-mode="dark">
+                                <i class="fas fa-moon"></i> Dark
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Curated Themes -->
+                    <div class="theme-card">
+                        <h5 class="theme-card-title">2. Curated Themes</h5>
+                        <p class="theme-card-sub">Complete palettes designed for comfort & focus</p>
+                        <div class="preset-grid" id="presetGrid"></div>
+                    </div>
+
+                    <!-- 3. Accent & Shape -->
+                    <div class="theme-card">
+                        <h5 class="theme-card-title">3. Accent & Shape</h5>
+
+                        <div class="theme-control-row">
+                            <span class="control-label">Accent Color</span>
+                            <div class="accent-swatches" id="accentSwatches">
+                                <button type="button" class="accent-swatch" data-accent="#6c5cc7" style="background:#6c5cc7" title="Lavender"></button>
+                                <button type="button" class="accent-swatch" data-accent="#398acb" style="background:#398acb" title="Ocean Blue"></button>
+                                <button type="button" class="accent-swatch" data-accent="#24a77c" style="background:#24a77c" title="Emerald"></button>
+                                <button type="button" class="accent-swatch" data-accent="#e04d5c" style="background:#e04d5c" title="Rose"></button>
+                                <button type="button" class="accent-swatch" data-accent="#e6951a" style="background:#e6951a" title="Amber"></button>
+                                <label class="custom-color-wrap" title="Custom color">
+                                    <input type="color" id="customAccentPicker" value="#6c5cc7">
+                                    <span>Custom</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="theme-control-row">
+                            <span class="control-label">Corner Radius</span>
+                            <div class="radius-options" id="radiusOptions">
+                                <button type="button" class="radius-btn" data-radius="sharp">Sharp</button>
+                                <button type="button" class="radius-btn" data-radius="soft">Soft</button>
+                                <button type="button" class="radius-btn" data-radius="rounded">Rounded</button>
+                            </div>
+                        </div>
+
+                        <div class="theme-control-row mb-0">
+                            <div>
+                                <span class="control-label">Compact Layout</span>
+                                <p class="control-hint">Tighter spacing to show more tasks</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="compactToggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT: LIVE DASHBOARD PREVIEW -->
+                <div class="live-preview-panel">
+                    <div class="live-preview-card">
+                        <div class="live-preview-head">
+                            <div>
+                                <h5>Live Dashboard Preview</h5>
+                                <span id="previewThemeLabel">Lavender Mist • Light</span>
+                            </div>
+                            <span class="preview-live-pill"><span class="live-dot"></span> LIVE</span>
+                        </div>
+
+                        <!-- EXACT MINI DASHBOARD PREVIEW -->
+                        <div class="preview-shell">
+                            <div class="preview-dashboard" id="previewDashboard">
+
+                                <!-- Mini Sidebar -->
+                                <aside class="preview-sidebar">
+                                    <div class="preview-logo"><i class="fas fa-tasks"></i> TaskFlow</div>
+                                    <div class="preview-menu">
+                                        <div class="preview-menu-item active"><i class="fas fa-th-large"></i> Dashboard</div>
+                                        <div class="preview-menu-item"><i class="far fa-user"></i> Account</div>
+                                        <div class="preview-menu-item"><i class="far fa-calendar-alt"></i> Calendar</div>
+                                        <div class="preview-menu-item"><i class="fas fa-chart-line"></i> Productivity</div>
+                                        <div class="preview-menu-item"><i class="far fa-bell"></i> Reminders</div>
+                                        <div class="preview-menu-item"><i class="fas fa-palette"></i> Theme</div>
+                                    </div>
+                                    <div class="preview-promo">
+                                        <div class="preview-promo-icon"><i class="fas fa-check"></i></div>
+                                        <div>Plan better.<br>Get things done.</div>
+                                    </div>
+                                </aside>
+
+                                <!-- Mini Main Content -->
+                                <div class="preview-main">
+                                    <!-- Mini Topbar -->
+                                    <div class="preview-topbar">
+                                        <div class="preview-search"><i class="fas fa-search"></i> Search your tasks...</div>
+                                        <div class="preview-top-icons">
+                                            <i class="far fa-bell"></i>
+                                            <img id="previewAvatar" src="https://cdn-icons-png.flaticon.com/512/64/64572.png" alt="User">
+                                        </div>
+                                    </div>
+
+                                    <!-- Welcome -->
+                                    <div class="preview-welcome">
+                                        <div>
+                                            <div class="preview-kicker" id="previewGreeting">WELCOME BACK, BHARGAVI!</div>
+                                            <div class="preview-title">My Dashboard</div>
+                                            <div class="preview-sub">Organize your day and get things done.</div>
+                                        </div>
+                                        <div class="preview-date">16 Dec 2026</div>
+                                    </div>
+
+                                    <!-- Summary cards -->
+                                    <div class="preview-summary-grid">
+                                        <div class="summary-card preview-summary-card">
+                                            <div>
+                                                <p>Total Tasks</p>
+                                                <h3 id="previewTotal">10</h3>
+                                            </div>
+                                            <i class="fas fa-tasks summary-icon purple"></i>
+                                        </div>
+                                        <div class="summary-card preview-summary-card">
+                                            <div>
+                                                <p>In Progress</p>
+                                                <h3 id="previewProgress">4</h3>
+                                            </div>
+                                            <i class="fas fa-spinner summary-icon blue"></i>
+                                        </div>
+                                        <div class="summary-card preview-summary-card">
+                                            <div>
+                                                <p>Completed</p>
+                                                <h3 id="previewCompleted">2</h3>
+                                            </div>
+                                            <i class="fas fa-check-circle summary-icon green"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- Create Task bar -->
+                                    <div class="create-task-section preview-create-task">
+                                        <div class="preview-section-label">Create New Task</div>
+                                        <div class="preview-task-form">
+                                            <div class="preview-input">What needs to be done?</div>
+                                            <div class="preview-select">Default Priority</div>
+                                            <div class="preview-add-btn"><i class="fas fa-plus"></i> Add</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Task board + right panel -->
+                                    <div class="preview-board-layout">
+                                        <div class="preview-columns">
+                                            <div class="preview-col">
+                                                <div class="preview-col-head"><span class="dot todo"></span> To Do <span class="cnt">1</span></div>
+                                                <div class="task-card preview-task-card priority-medium">
+                                                    <div class="preview-task-top">
+                                                        <strong>Complete CNS revision</strong>
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </div>
+                                                    <span class="preview-badge">Medium</span>
+                                                    <div class="preview-status-select">To Do</div>
+                                                    <div class="preview-task-date"><i class="far fa-calendar-alt"></i> 15/12/2026</div>
+                                                </div>
+                                            </div>
+                                            <div class="preview-col">
+                                                <div class="preview-col-head"><span class="dot progress"></span> In Progress <span class="cnt">1</span></div>
+                                                <div class="task-card preview-task-card priority-high">
+                                                    <div class="preview-task-top">
+                                                        <strong>Learn Node.js</strong>
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </div>
+                                                    <span class="preview-badge high">High</span>
+                                                    <div class="preview-status-select">In Progress</div>
+                                                    <div class="preview-task-date"><i class="far fa-calendar-alt"></i> 14/12/2026</div>
+                                                </div>
+                                            </div>
+                                            <div class="preview-col">
+                                                <div class="preview-col-head"><span class="dot done"></span> Done <span class="cnt">1</span></div>
+                                                <div class="task-card preview-task-card priority-low">
+                                                    <div class="preview-task-top">
+                                                        <strong>Hello World</strong>
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </div>
+                                                    <span class="preview-badge low">Low</span>
+                                                    <div class="preview-status-select">Done</div>
+                                                    <div class="preview-task-date"><i class="far fa-calendar-alt"></i> 15/12/2026</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="preview-right">
+                                            <div class="calendar-card preview-mini-card">
+                                                <div class="preview-mini-title">Calendar</div>
+                                                <div class="preview-mini-cal">
+                                                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                                                    <span>14</span><span>15</span><span class="today">16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+                                                </div>
+                                            </div>
+                                            <div class="productivity-card preview-mini-card">
+                                                <div class="preview-mini-title">Productivity</div>
+                                                <div class="productivity-progress"><div style="width:20%; background:var(--accent);"></div></div>
+                                                <div class="preview-pct">20%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="preview-footer-line">
+                                        Made with <i class="fas fa-heart"></i> | TaskFlow © 2026
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="preview-caption">
+                            <i class="fas fa-info-circle"></i> Preview updates instantly. Click <strong>Save Theme</strong> to apply across all pages.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="pro-footer mt-auto">
+                <div class="footer-top">
+                    <div class="footer-col">
+                        <h3 class="footer-logo"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                        <p class="text-muted">Plan better. Get things done.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Explore</h5>
+                        <a href="/app/index.html">Dashboard</a>
+                        <a href="/app/index.html">My Tasks</a>
+                        <a href="/app/calendar.html">Calendar</a>
+                        <a href="/app/index.html">Completed Tasks</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Support</h5>
+                        <a href="#">Help & Support</a>
+                        <a href="#">FAQs</a>
+                        <a href="#">Send Feedback</a>
+                    </div>
+                    <div class="footer-col copy-col">
+                        <p>© 2026 TaskFlow. All rights reserved.</p>
+                        <p class="footer-quote">A simpler way to stay on top of your day.</p>
+                    </div>
+                </div>
+                <div class="footer-wave">
+                    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#e1d9ff"></path>
+                    </svg>
+                </div>
+            </footer>
+        </main>
+    </div>
+</div>
+
+<script src="/app/theme.js?v=10"></script>
+<script src="/app/common-toast.js?v=220"></script>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        if (sidebar) sidebar.classList.toggle("active");
+        if (overlay) overlay.classList.toggle("active");
+    }
+</script>
+<script src="/app/theme-init.js?v=11"></script>
+</body>
+</html>

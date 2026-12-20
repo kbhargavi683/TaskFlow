@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Feedback | TaskFlow</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/app/style.css?v=7777">
+    <link rel="stylesheet" href="/app/help.css?v=10">
+
+    <!-- Global Theme Engine -->
+    <script src="/app/theme-init.js?v=11"></script>
+</head>
+<body>
+
+<div id="toastContainer" class="toast-container"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="logo mb-0"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                <button class="btn btn-sm btn-light d-md-none" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <hr>
+            <nav class="sidebar-menu">
+                <a href="/app/index.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="/app/profile.html" class="menu-item"><i class="far fa-user"></i> Account</a>
+                <a href="/app/general.html" class="menu-item"><i class="fas fa-cog"></i> General</a>
+                <a href="/app/calendar.html" class="menu-item"><i class="far fa-calendar-alt"></i> Calendar</a>
+                <a href="/app/tasks.html" class="menu-item"><i class="fas fa-chart-line"></i> Productivity</a>
+                <a href="/app/teams.html" class="menu-item"><i class="fas fa-users"></i> Teams</a>
+                <a href="/app/reminders.html" class="menu-item"><i class="far fa-bell"></i> Reminders</a>
+                <a href="/app/theme.html" class="menu-item"><i class="fas fa-palette"></i> Theme</a>
+                <hr>
+                <a href="/app/help.html" class="menu-item active"><i class="far fa-question-circle"></i> Help & Feedback</a>
+                <a href="/app/about.html" class="menu-item"><i class="fas fa-info-circle"></i> About</a>
+            </nav>
+
+            <div class="sidebar-promo">
+                <div class="promo-icon-wrap">
+                    <span class="promo-sparkle"><i class="fas fa-star"></i></span>
+                    <div class="promo-icon"><i class="fas fa-check"></i></div>
+                </div>
+                <p class="promo-text">Plan better.<br>Get things done.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <header class="top-bar">
+                <button class="btn btn-light d-md-none mr-2" onclick="toggleSidebar()" style="border-radius: 8px;">
+                    <i class="fas fa-bars" style="font-size: 18px; color: #6c5cc7;"></i>
+                </button>
+
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="search" placeholder="Search help articles...">
+                </div>
+                <div class="top-icons ml-auto">
+                    <i class="far fa-bell" id="bellIcon" style="cursor: pointer;"></i>
+                    <a href="/app/profile.html" style="text-decoration: none; display: flex; align-items: center;">
+                        <img id="navProfileImage" src="https://cdn-icons-png.flaticon.com/512/64/64572.png" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; background-color: #f0edff; padding: 3px; border: 1px solid #e1d9ff;">
+                    </a>
+                </div>
+            </header>
+
+            <!-- BACK TO DASHBOARD -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="/app/index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- PAGE HEADER -->
+            <section class="help-page-header">
+                <div>
+                    <p class="welcome-text">SUPPORT CENTER</p>
+                    <h2>Help & Feedback</h2>
+                    <p class="welcome-description">Find quick answers or share your thoughts to help us improve TaskFlow.</p>
+                </div>
+            </section>
+
+            <!-- QUICK HELP CATEGORY CARDS -->
+            <div class="quick-help-grid" id="quickHelpGrid">
+                <button type="button" class="quick-help-card" data-cat="getting-started">
+                    <div class="qh-icon"><i class="fas fa-rocket"></i></div>
+                    <div>
+                        <h6>Getting Started</h6>
+                        <p>Tasks, priorities & dashboard basics</p>
+                    </div>
+                </button>
+
+                <button type="button" class="quick-help-card" data-cat="calendar-reminders">
+                    <div class="qh-icon"><i class="far fa-calendar-alt"></i></div>
+                    <div>
+                        <h6>Calendar & Reminders</h6>
+                        <p>Scheduling & overdue alerts</p>
+                    </div>
+                </button>
+
+                <button type="button" class="quick-help-card" data-cat="themes-settings">
+                    <div class="qh-icon"><i class="fas fa-palette"></i></div>
+                    <div>
+                        <h6>Themes & Settings</h6>
+                        <p>Appearance & account preferences</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- MAIN 2-COLUMN SECTION -->
+            <div class="help-main-grid">
+
+                <!-- FAQ Accordion -->
+                <div class="help-card faq-card">
+                    <div class="help-card-head">
+                        <h5>Frequently Asked Questions</h5>
+                        <div class="faq-filter-bar d-none" id="faqFilterBar">
+                            <span id="faqFilterLabel">Filtered</span>
+                            <button type="button" id="clearFaqFilterBtn">Show all</button>
+                        </div>
+                    </div>
+
+                    <div class="faq-list" id="faqList">
+
+                        <div class="faq-item open" data-cat="getting-started">
+                            <button type="button" class="faq-question">
+                                <span>How do I create a new task with priority and due date?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Open the <strong>Dashboard</strong> or <strong>Calendar</strong> page and click <em>+ Add Task</em> / <em>+ New Task</em>. Enter a title, select the due date, choose a priority (Low, Medium, High) and save. Your task will immediately appear on the board and calendar.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-cat="getting-started">
+                            <button type="button" class="faq-question">
+                                <span>How do I move a task between To Do, In Progress and Done?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Every task card has a <strong>Status dropdown</strong>. Change it to <em>To Do</em>, <em>In Progress</em> or <em>Done</em> — the card automatically moves to the corresponding column and productivity charts update.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-cat="calendar-reminders">
+                            <button type="button" class="faq-question">
+                                <span>Why are some tasks showing as Overdue in Reminders?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Reminders compares each task's <strong>due date</strong> with today's date. Any incomplete task whose due date is before today is marked <em>Overdue</em>. You can <strong>Snooze</strong> it (Tomorrow, +3 Days, Next Week) or mark it <strong>Done</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-cat="calendar-reminders">
+                            <button type="button" class="faq-question">
+                                <span>How do Calendar views and status dots work?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>The Calendar page supports <strong>Month, Week and Day</strong> views. Colored dots indicate task statuses — <span style="color:#398acb;">● To Do</span>, <span style="color:#8c7ae6;">● In Progress</span> and <span style="color:#24a77c;">● Done</span>. Click any date to see its scheduled tasks in the right panel.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-cat="themes-settings">
+                            <button type="button" class="faq-question">
+                                <span>How do I switch between Light and Dark themes?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Go to <strong>Theme</strong> from the sidebar. Pick a curated preset (Lavender Mist, Midnight Violet, Ocean Breeze, Rose Quartz, Emerald Night, Warm Sunset) or toggle <em>Light / Dark</em>, customize accent color and corner radius, then click <strong>Save Theme</strong> to apply across all pages.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-cat="themes-settings">
+                            <button type="button" class="faq-question">
+                                <span>How is my Productivity percentage calculated?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Productivity is calculated as <strong>(Completed Tasks ÷ Total Tasks) × 100</strong> for the selected date filter. It updates automatically whenever a task is marked Done or added.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-cat="themes-settings">
+                            <button type="button" class="faq-question">
+                                <span>How do I update my profile photo or change my password?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Open <strong>Account</strong> from the sidebar. You can upload a photo from files or take a live camera photo. Use the <em>Security Controls</em> card to update your password, and <em>Danger Zone</em> to remove your account permanently.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Feedback Form -->
+                <div class="help-card feedback-card">
+                    <h5>Send Feedback</h5>
+                    <p class="help-card-sub">Your feedback helps us make TaskFlow better.</p>
+
+                    <form id="feedbackForm" novalidate>
+                        <div class="help-field">
+                            <label for="fbName">Full Name</label>
+                            <input type="text" id="fbName" placeholder="Your name" required>
+                        </div>
+
+                        <div class="help-field">
+                            <label for="fbCategory">Category</label>
+                            <select id="fbCategory">
+                                <option value="Feature Request">Feature Request</option>
+                                <option value="Bug Report">Bug Report</option>
+                                <option value="General">General</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="help-field">
+                            <label>Rating</label>
+                            <div class="star-rating" id="starRating" role="radiogroup" aria-label="Rating">
+                                <button type="button" class="star-btn active" data-value="1"><i class="fas fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-value="2"><i class="fas fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-value="3"><i class="fas fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-value="4"><i class="fas fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-value="5"><i class="fas fa-star"></i></button>
+                                <span class="rating-text" id="ratingText">5 / 5</span>
+                            </div>
+                        </div>
+
+                        <div class="help-field">
+                            <label for="fbMessage">Message</label>
+                            <textarea id="fbMessage" rows="4" placeholder="Share your experience or report an issue..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-send-feedback" id="sendFeedbackBtn">
+                            <i class="fas fa-paper-plane"></i> Send Feedback
+                        </button>
+                    </form>
+
+                    <div class="support-contact-note">
+                        <i class="fas fa-headset"></i>
+                        <div>
+                            <strong>support@taskflow.app</strong>
+                            <span>Display contact • Use the form above for quick feedback</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="pro-footer mt-auto">
+                <div class="footer-top">
+                    <div class="footer-col">
+                        <h3 class="footer-logo"><i class="fas fa-tasks"></i> TaskFlow</h3>
+                        <p class="text-muted">Plan better. Get things done.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Explore</h5>
+                        <a href="/app/index.html">Dashboard</a>
+                        <a href="/app/index.html">My Tasks</a>
+                        <a href="/app/calendar.html">Calendar</a>
+                        <a href="/app/index.html">Completed Tasks</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Support</h5>
+                        <a href="/app/help.html">Help & Support</a>
+                        <a href="/app/help.html">FAQs</a>
+                        <a href="/app/help.html">Send Feedback</a>
+                    </div>
+                    <div class="footer-col copy-col">
+                        <p>© 2026 TaskFlow. All rights reserved.</p>
+                        <p class="footer-quote">A simpler way to stay on top of your day.</p>
+                    </div>
+                </div>
+                <div class="footer-wave">
+                    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="#e1d9ff"></path>
+                    </svg>
+                </div>
+            </footer>
+        </main>
+    </div>
+</div>
+
+<script src="/app/help.js?v=10"></script>
+<script src="/app/common-toast.js?v=220"></script>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        if (sidebar) sidebar.classList.toggle("active");
+        if (overlay) overlay.classList.toggle("active");
+    }
+</script>
+</body>
+</html>
