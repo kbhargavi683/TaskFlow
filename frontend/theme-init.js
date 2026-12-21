@@ -1,6 +1,5 @@
 // ======================================
 // TASKFLOW GLOBAL THEME ENGINE (v11)
-// Applies saved theme across ALL pages
 // ======================================
 (function () {
     const THEME_KEY = "taskflow_theme";
