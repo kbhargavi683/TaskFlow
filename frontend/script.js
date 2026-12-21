@@ -170,7 +170,7 @@ async function loadUserSettings() {
             const navImg = document.getElementById("navProfileImage");
             if (navImg) {
                 if (data.profile_image) {
-                    navImg.src = `http://127.0.0.1:8000${data.profile_image}?t=${Date.now()}`;
+                    navImg.src = `${data.profile_image}?t=${Date.now()}`;
                     navImg.style.backgroundColor = "transparent";
                     navImg.style.padding = "0";
                 } else {
