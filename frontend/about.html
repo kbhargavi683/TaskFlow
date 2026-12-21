@@ -444,13 +444,13 @@
     (function () {
         const token = localStorage.getItem("taskflow_token");
         if (!token) return;
-        fetch("http://127.0.0.1:8000/api/me", {
+        fetch("/api/me", {
             headers: { "Authorization": `Bearer ${token}` }
         }).then(r => r.ok ? r.json() : null).then(me => {
             if (!me) return;
             const img = document.getElementById("navProfileImage");
             if (img && me.profile_image) {
-                img.src = `http://127.0.0.1:8000${me.profile_image}?t=${Date.now()}`;
+                img.src = `${me.profile_image}?t=${Date.now()}`;
                 img.style.backgroundColor = "transparent";
                 img.style.padding = "0";
             }
