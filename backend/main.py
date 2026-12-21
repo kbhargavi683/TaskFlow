@@ -23,6 +23,7 @@ mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("image/svg+xml", ".svg")
 
 app = FastAPI(title="TaskFlow API")
+Base.metadata.create_all(bind=engine)
 
 # CORS
 app.add_middleware(
