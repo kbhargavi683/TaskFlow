@@ -263,7 +263,7 @@ textarea.form-control {
     display: none !important;
 }
 
-/* Sidebar Promo Card (ensures Account page shows it) */
+/* Sidebar Promo Card */
 .sidebar {
     display: flex;
     flex-direction: column;
