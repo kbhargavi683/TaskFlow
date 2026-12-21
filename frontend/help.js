@@ -1,7 +1,7 @@
 // ======================================
 // HELP & FEEDBACK PAGE LOGIC
 // ======================================
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "/api";
 const token = localStorage.getItem("taskflow_token");
 if (!token) window.location.href = "/app/login.html";
 
@@ -25,7 +25,7 @@ async function loadUserInfo() {
         const navImg = document.getElementById("navProfileImage");
         if (navImg) {
             if (me.profile_image) {
-                navImg.src = `http://127.0.0.1:8000${me.profile_image}?t=${Date.now()}`;
+                navImg.src = `${me.profile_image}?t=${Date.now()}`;
                 navImg.style.backgroundColor = "transparent";
                 navImg.style.padding = "0";
             }
