@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "/api";
 const token = localStorage.getItem("taskflow_token");
 if (!token) window.location.href = "/app/login.html";
 
@@ -25,7 +25,7 @@ async function loadUserData() {
             document.getElementById("profileTimezone").value = currentUser.timezone || "Asia/Kolkata";
 
             // Update images
-            const imgUrl = currentUser.profile_image ? `http://127.0.0.1:8000${currentUser.profile_image}?t=${new Date().getTime()}` : "https://cdn-icons-png.flaticon.com/512/64/64572.png";
+            const imgUrl = currentUser.profile_image ? `${currentUser.profile_image}?t=${new Date().getTime()}` : "https://cdn-icons-png.flaticon.com/512/64/64572.png";
             document.getElementById("navProfileImage").src = imgUrl;
             document.getElementById("profileImagePreview").src = imgUrl;
             
