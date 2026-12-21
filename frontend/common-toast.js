@@ -6,7 +6,7 @@
     if (window.__tfToastLoaded) return;
     window.__tfToastLoaded = true;
 
-    const API_URL = "http://127.0.0.1:8000/api";
+    const API_URL = "/api";
 
     if (!document.getElementById("tfToastStyles")) {
         const style = document.createElement("style");
