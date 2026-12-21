@@ -1,7 +1,7 @@
 // ======================================
 // THEME STUDIO LOGIC
 // ======================================
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "/api";
 const token = localStorage.getItem("taskflow_token");
 if (!token) window.location.href = "/app/login.html";
 
@@ -172,7 +172,7 @@ async function loadRealPreviewData() {
             const navImg = document.getElementById("navProfileImage");
             const prevImg = document.getElementById("previewAvatar");
             if (me.profile_image) {
-                const url = `http://127.0.0.1:8000${me.profile_image}?t=${Date.now()}`;
+                const url = `${me.profile_image}?t=${Date.now()}`;
                 if (navImg) navImg.src = url;
                 if (prevImg) prevImg.src = url;
             }
