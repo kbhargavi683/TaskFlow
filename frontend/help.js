@@ -147,7 +147,7 @@ feedbackForm.addEventListener("submit", function (e) {
     sendBtn.disabled = true;
     sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
 
-    // Save locally (demo)
+    // Save locally 
     try {
         const logs = JSON.parse(localStorage.getItem("taskflow_feedback_log") || "[]");
         logs.unshift({
