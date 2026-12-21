@@ -11,7 +11,7 @@ import shutil
 import os
 import mimetypes
 
-from database import get_db
+from database import get_db, engine, Base
 from models import User, Task, Team, TeamMember
 from auth import hash_password, verify_password, create_access_token, get_current_user
 
