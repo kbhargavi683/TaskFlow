@@ -163,7 +163,7 @@ document.getElementById("resetThemeBtn").addEventListener("click", () => {
     showToastSafe("Theme reset to Lavender Mist defaults!", "info");
 });
 
-// 9. Load real user info & tasks for live preview (so preview matches actual dashboard)
+// 9. Load real user info & tasks for live preview 
 async function loadRealPreviewData() {
     try {
         const meRes = await fetch(`${API_URL}/me`, { headers: authHeaders });
