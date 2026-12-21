@@ -1,7 +1,7 @@
 // ======================================
 // TEAMS PAGE LOGIC
 // ======================================
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "/api";
 const token = localStorage.getItem("taskflow_token");
 if (!token) window.location.href = "/app/login.html";
 
@@ -46,7 +46,7 @@ async function loadTeamsPage() {
             currentUser = await meRes.json();
             const navImg = document.getElementById("navProfileImage");
             if (navImg && currentUser.profile_image) {
-                navImg.src = `http://127.0.0.1:8000${currentUser.profile_image}?t=${Date.now()}`;
+                navImg.src = `${currentUser.profile_image}?t=${Date.now()}`;
                 navImg.style.backgroundColor = "transparent";
                 navImg.style.padding = "0";
             }
