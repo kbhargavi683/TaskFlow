@@ -1,1 +1,9 @@
--r backend/requirements.txt
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+python-dotenv
+python-jose
+argon2-cffi
+python-multipart
+email-validator
