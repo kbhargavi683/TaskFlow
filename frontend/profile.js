@@ -5,7 +5,7 @@ if (!token) window.location.href = "/app/login.html";
 let currentUser = null;
 let selectedFile = null;
 
-// 1. Load User Data (Name and Email only default ga vastayi)
+// 1. Load User Data 
 async function loadUserData() {
     try {
         const response = await fetch(`${API_URL}/me`, {
